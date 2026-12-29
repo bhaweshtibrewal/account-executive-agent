@@ -1,0 +1,37 @@
+# Account Executive Agent
+
+> Account Executive Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and. Free under Apache-2.0.
+
+Account Executive Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/account-executive-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/account-executive-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [answer-table.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/answer-table.md): reference the skill loads on demand
+- [brief-notes-followup.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/brief-notes-followup.md): reference the skill loads on demand
+- [trial-proposal.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/trial-proposal.md): reference the skill loads on demand
+- [qualification-scorecard.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/qualification-scorecard.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/account-executive-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/account-executive-agent` then `/plugin install account-executive-agent@account-executive-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/CITATION.cff): how to cite this repo

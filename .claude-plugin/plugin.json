@@ -1,0 +1,23 @@
+{
+  "name": "account-executive-agent",
+  "description": "An AI account executive. Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table. For mid-market accounts it writes one short piece per buying role, builds a de-identified buyer-evidence list from the CRM and runs a reactivation play for accounts that were set up but never started. Use it for call prep, a follow-up, objection handling, a pilot proposal, account plays or a lost deal note.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/account-executive-agent",
+  "repository": "https://github.com/bhaweshtibrewal/account-executive-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sales",
+    "agent skill",
+    "xtarvrse",
+    "account executive",
+    "discovery call",
+    "sales follow-up",
+    "trial proposal",
+    "objection handling",
+    "mutual action plan",
+    "deal stages"
+  ]
+}
