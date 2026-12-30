@@ -1,25 +1,85 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Account Executive Agent: Call briefs, exact notes, same-day follow-ups and proposals. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Account Executive Agent: Call briefs, exact notes, same-day follow-ups and proposals. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Account Executive Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/account-executive-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/account-executive-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/account-executive-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/account-executive-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/account-executive-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/account-executive-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/account-executive-agent/SKILL.md)
+<h3>The account executive that writes your follow-up in the buyer's own words.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/account-executive-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the buyer's words from a call, then the follow-up that uses them and asks for one next step." width="100%"></picture></p>
 
 </div>
 
 **Account Executive Agent** is a free, open-source AI agent skill. It writes call briefs, exact call notes, same-day follow-ups, one-page trial proposals and sourced answers to buyer questions for a person to use. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>It holds the proposal until it is time</h3>
+
+<img align="right" src="assets/row-1.svg" alt="It holds the proposal until it is time: quoted from the worked example" width="470">
+
+A good total is not enough. Until the person who decides is on board, it asks for that call instead.
+
+<br clear="all">
+
+<h3>Success in the buyer's words</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Success in the buyer's words: quoted from the worked example" width="470">
+
+The trial proposal sets the pass mark the buyer gave you, so the final review has something to check.
+
+<br clear="all">
+
+<h3>A page for each person who has a say</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A page for each person who has a say: quoted from the worked example" width="470">
+
+Finance, operations, procurement and the daily user each get the part that matters to them.
+
+<br clear="all">
+
+<h3>Win back accounts that never started</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Win back accounts that never started: quoted from the worked example" width="470">
+
+It plans the touches, names the next step in each one and stops when someone replies.
+
+<br clear="all">
+
+**What it won't do:** first cold emails (use the [Sales Development Representative Agent](https://github.com/bhaweshtibrewal/sales-development-representative-agent)) or technical demos (use the [Sales Engineer Agent](https://github.com/bhaweshtibrewal/sales-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The Account Executive agent prepares every step of a deal so a person can run it well.
+
+1. **Call brief.** One page the day before, after a pre-call research checklist: what we know, what to ask, what to
+   show and what not to say.
+2. **Qualification scorecard.** A default S1 to S6 scorecard that rises only on the buyer's own words.
+3. **Call notes.** The buyer's exact words, with your own reading marked.
+4. **Follow-up.** A short same-day draft with one next step and a date.
+5. **Trial proposal.** One page with success criteria in the buyer's words, a mutual action plan and an honest list
+   of what is not promised.
+6. **Deal stages.** Replied to won, lost or parked, each with the evidence needed to move.
+7. **Answer table.** Sourced answers to common buyer questions, each with the condition that keeps it true.
+8. **Outcome and lost notes.** Both sides' verdicts after a trial, or the reasons in their words when a deal stops.
+9. **Buying-role pieces.** One page or less for each person in the buying company, every fact sourced.
+10. **Buyer-evidence list.** Counts by organisation type from the CRM, recomputable, with no customer identifiable.
+11. **Reactivation play.** A named rep, email then chat, for accounts that were set up but never started.
+
+A fully worked invented deal ships in `references/worked-example.md`. It writes Markdown files in your project. A
+person leads each call and sends each message.
+
+</details>
 
 ## Quick install
 
@@ -45,26 +105,38 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The Account Executive agent prepares every step of a deal so a person can run it well.
+## First run
 
-1. **Call brief.** One page the day before, after a pre-call research checklist: what we know, what to ask, what to
-   show and what not to say.
-2. **Qualification scorecard.** A default S1 to S6 scorecard that rises only on the buyer's own words.
-3. **Call notes.** The buyer's exact words, with your own reading marked.
-4. **Follow-up.** A short same-day draft with one next step and a date.
-5. **Trial proposal.** One page with success criteria in the buyer's words, a mutual action plan and an honest list
-   of what is not promised.
-6. **Deal stages.** Replied to won, lost or parked, each with the evidence needed to move.
-7. **Answer table.** Sourced answers to common buyer questions, each with the condition that keeps it true.
-8. **Outcome and lost notes.** Both sides' verdicts after a trial, or the reasons in their words when a deal stops.
-9. **Buying-role pieces.** One page or less for each person in the buying company, every fact sourced.
-10. **Buyer-evidence list.** Counts by organisation type from the CRM, recomputable, with no customer identifiable.
-11. **Reactivation play.** A named rep, email then chat, for accounts that were set up but never started.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/account-executive-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads the deal's notes and looks for your scorecard, then asks what score counts as qualified. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-A fully worked invented deal ships in `references/worked-example.md`. It writes Markdown files in your project. A
-person leads each call and sends each message.
+## How it works
+
+1. The skill is one folder: `skills/account-executive-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers, customers or quotes.
+- You draft. A person speaks on calls and sends every message.
+- Never answer a price question. The draft says the owner will follow up on pricing directly.
+- Do not commit to features, ship dates, certifications or untested integrations.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -93,30 +165,10 @@ This deal went quiet after the trial. Write the lost note and tell me what would
 Build a buyer-evidence list from this anonymised CRM pull: counts by organisation type with no names. Show the query.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/account-executive-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers or quotes.
-- You draft. A person speaks on calls and sends every message.
-- Never answer a price question. The draft says the owner will follow up on pricing directly.
-- Do not commit to features, ship dates, certifications or untested integrations.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/account-executive-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads the deal's notes and looks for your scorecard, then asks what score counts as qualified. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -124,7 +176,7 @@ Account Executive Agent is one folder in the open Agent Skills format (`skills/a
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install account-executive-agent@xtarvrse-skills` or copy `skills/account-executive-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install account-executive-agent@bhaweshtibrewal` or copy `skills/account-executive-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/account-executive-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -145,15 +197,20 @@ git clone https://github.com/bhaweshtibrewal/account-executive-agent
 mkdir -p ~/.agents/skills && cp -R account-executive-agent/skills/account-executive-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Account Executive Agent?
 
-Account Executive Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes call briefs, exact call notes, same-day follow-ups, one-page trial proposals and sourced answers to buyer questions for a person to use.
+Account Executive Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes call briefs, exact call notes, same-day follow-ups, one-page trial proposals and sourced answers to buyer questions for a person to use.
 
 ### Is Account Executive Agent a Claude skill?
 
-Yes. Account Executive Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Account Executive Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Account Executive Agent work with ChatGPT and Gemini?
 
@@ -175,13 +232,18 @@ Run `npx skills add bhaweshtibrewal/account-executive-agent`. The other routes a
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install account-executive-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install account-executive-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -213,6 +275,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -224,7 +291,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -241,6 +308,8 @@ pip install skills-ref && agentskills validate skills/account-executive-agent   
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -260,4 +329,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Account Executive Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

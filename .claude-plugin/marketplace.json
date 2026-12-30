@@ -1,6 +1,6 @@
 {
   "name": "account-executive-agent",
-  "description": "An AI account executive. Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table. For mid-market accounts it writes one short piece per buying role, builds a de-identified buyer-evidence list from the CRM and runs a reactivation play for accounts that were set up but never started. Use it for call prep, a follow-up, objection handling, a pilot proposal, account plays or a lost deal note.",
+  "description": "Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "account-executive-agent",
       "source": "./",
-      "description": "An AI account executive. Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table. For mid-market accounts it writes one short piece per buying role, builds a de-identified buyer-evidence list from the CRM and runs a reactivation play for accounts that were set up but never started. Use it for call prep, a follow-up, objection handling, a pilot proposal, account plays or a lost deal note."
+      "description": "Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent)."
     }
   ]
 }

@@ -1,13 +1,13 @@
 ---
 name: account-executive-agent
 description: >-
-  An AI account executive. Writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan, tracks deal stages and keeps a sourced objection answer table. For mid-market accounts it writes one short piece per buying role, builds a de-identified buyer-evidence list from the CRM and runs a reactivation play for accounts that were set up but never started. Use it for call prep, a follow-up, objection handling, a pilot proposal, account plays or a lost deal note.
+  Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/account-executive-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Account Executive Agent
@@ -173,8 +173,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `account-executive-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/account-executive-agent and opens a pull request that adds the
-  text to `skills/account-executive-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/account-executive-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
