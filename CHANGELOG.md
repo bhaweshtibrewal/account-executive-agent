@@ -2,6 +2,16 @@
 
 All notable changes to Account Executive are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: the price talk. `references/price-and-objections.md` has eight objections, each with what it often means, the
+  question to ask back, a reply under 60 words and the point to walk away.
+- New: `scripts/price_trade.py` shows what a discount costs in extra deals, which offers stay above your floor and which
+  small yeses break it together. Tests included.
+- Changed: a founder who sells alone is the default. The agent now answers price questions from your own numbers. Before,
+  it passed them to "the owner".
+- `SKILL.md` is shorter and gives a first result before it asks anything.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

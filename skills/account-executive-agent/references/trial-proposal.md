@@ -12,7 +12,7 @@ For: <account>
 5. Rhythm: kickoff and setup first, a half-hour midpoint check, a final review of about 45 minutes.
 6. How we judge it: <measures from the product's own records>.
 7. Not promised: perfect results, specific savings or certifications not held.
-8. Cost: <only what the owner approved, or "free to start" when that is true; never a guessed number>.
+8. Cost: <what the trial costs and what it costs afterwards; never a guessed number>.
 ```
 
 Use the customer-facing word the owner chose. Some teams avoid "pilot" or "trial" in buyer copy.
@@ -22,7 +22,7 @@ Use the customer-facing word the owner chose. Some teams avoid "pilot" or "trial
 - Each side's verdict: continue, expand or stop.
 - The evidence in one paragraph, from the product's records.
 - The one next step and its owner.
-- Any price or plan question goes to the owner.
+- A price question: `price-and-objections.md`, the same day.
 
 ## Multi-threading and the mutual action plan
 
@@ -49,7 +49,7 @@ Account: <id>  ·  Stage reached: <stage>  ·  Outcome: lost / parked
 Reasons, in their words: "<quote>"
 What would reopen it: <a trigger they named, or "none said">
 Check back on: <date>, only if they agreed to hear from us
-Lessons: <one line, for the head of sales>
+Lessons: <one line>
 ```
 
 No win-back sequence starts without a person's yes.

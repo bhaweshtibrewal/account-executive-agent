@@ -16,8 +16,9 @@ What they do: <one line, with links>
 Where we think we fit: <the workflow and who does it today>
 Scorecard so far (see qualification-scorecard.md): S1 <score, evidence> · S2 ... · S6 ...
 Questions to ask: <the open gaps, phrased simply>
-Show: <the sales engineer's demo plan>
-Do not say: <claims that are off limits today: prices, unproven integrations, customer names, certifications>
+Show: <the one screen or result that answers their problem>
+Price, if asked: <list price, and the trade you would accept for less>
+Do not say: <claims that are off limits today: your floor, unproven integrations, customer names, certifications>
 Next step to ask for: <trial proposal / technical session>
 Risks: <one line each>
 ```
@@ -28,7 +29,7 @@ Risks: <one line each>
 - Update scorecard lines only from what they said.
 - The workflow and what success means, in their words.
 - Unanswered questions, quoted exactly, each with the person who owns the answer.
-- Any ask for a price, feature, date or contract change: logged, not answered, routed.
+- Any ask for a lower price, a feature, a date or a contract change: their exact words, answered in the follow-up.
 
 ## Follow-up (same day, for approval)
 

@@ -58,7 +58,7 @@ For: acct-014
 5. Rhythm: kickoff, a half-hour midpoint check, a 45-minute final review.
 6. How we judge it: fix count from the tool's own log.
 7. Not promised: perfect extraction or any saving figure.
-8. Cost: the owner will follow up on pricing directly.
+8. Cost: free for the two weeks. After that 2,400 a year.
 ```
 
 Mutual action plan:
@@ -72,10 +72,31 @@ Mutual action plan:
 
 ## 7. Outcome
 
-Trial result: 400 invoices, 7 fixes. Finance head: "Continue." Outcome note written. Pricing question routed to the
-owner. Hand-off sent to the customer success manager.
+Trial result: 400 invoices, 7 fixes. Finance head: "Continue." Outcome note written.
 
-Had it failed, the lost note would hold the reason in their words and what would reopen it. It would set a check-back
+## 8. The price talk
+
+The finance head writes: "Good result. Can you do it for 1,700?" The founder's four numbers: list 2,400 a year, floor
+1,900, cost to serve 400, ask 1,700. The run:
+
+```text
+$ python3 scripts/price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 --trades scripts/trades.csv
+THE ASK   1,700 against a list price of 2,400: 29.2% off.
+THE COST  Profit falls from 2,000 to 1,300 a deal. You need 16 deals at this price to earn what 10 earn at list.
+ANSWER    Below your floor. Do not agree to it. The floor stays between you and this screen.
+```
+
+It also shows that paying up front (10%) and a named case study (5%) together give 2,040, which is above the floor. All
+three trades together give 1,800, which is not. The founder would have said yes to each of them one at a time.
+
+The reply (47 words, for approval):
+
+> Not at 1,700. I would rather say that now. I can do 2,040 if you pay the year up front and let us write up your
+> 7-fix result with your name on it. The product stays the same. Otherwise it is 2,400, paid monthly. Which suits you?
+
+She takes 2,040. Compared with 1,700 the founder keeps 340 more and has the case study.
+
+Had the trial failed, the lost note would hold the reason in their words and what would reopen it. It would set a check-back
 date. No win-back sequence would start without a person's yes.
 
 ## Account plays for the same invented deal

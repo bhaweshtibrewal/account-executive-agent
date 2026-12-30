@@ -5,7 +5,7 @@
 Account Executive Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/account-executive-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -24,6 +24,9 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [trial-proposal.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/trial-proposal.md): reference the skill loads on demand
 - [qualification-scorecard.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/qualification-scorecard.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/worked-example.md): reference the skill loads on demand
+- [buying-role-evidence-reactivation.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/buying-role-evidence-reactivation.md): reference the skill loads on demand
+- [price-and-objections.md](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/references/price-and-objections.md): reference the skill loads on demand
+- [price_trade.py](https://github.com/bhaweshtibrewal/account-executive-agent/blob/main/skills/account-executive-agent/scripts/price_trade.py): standard-library script the skill runs
 
 ## Install
 

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/account-executive-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/account-executive-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,18 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Account Executive Agent** is a free, open-source AI agent skill. It writes call briefs, exact call notes, same-day follow-ups, one-page trial proposals and sourced answers to buyer questions for a person to use. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**A buyer asks for a discount. What does it cost you, and what do you ask for in return?** Give it four numbers:
+
+```text
+$ python3 scripts/price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 --trades scripts/trades.csv
+THE ASK   1,700 against a list price of 2,400: 29.2% off.
+THE COST  Profit falls from 2,000 to 1,300 a deal. You need 16 deals at this price to earn what 10 earn at list.
+ANSWER    Below your floor. Do not agree to it. The floor stays between you and this screen.
+```
+
+Run it inside `skills/account-executive-agent/`. Then it lists the offers that stay above your floor, warns about small yeses that break it together and drafts the
+reply. Eight common objections have a ready answer, from "too expensive" to "I have to ask my boss".
 
 <h3>It holds the proposal until it is time</h3>
 
@@ -70,11 +82,12 @@ The Account Executive agent prepares every step of a deal so a person can run it
 5. **Trial proposal.** One page with success criteria in the buyer's words, a mutual action plan and an honest list
    of what is not promised.
 6. **Deal stages.** Replied to won, lost or parked, each with the evidence needed to move.
-7. **Answer table.** Sourced answers to common buyer questions, each with the condition that keeps it true.
-8. **Outcome and lost notes.** Both sides' verdicts after a trial, or the reasons in their words when a deal stops.
-9. **Buying-role pieces.** One page or less for each person in the buying company, every fact sourced.
-10. **Buyer-evidence list.** Counts by organisation type from the CRM, recomputable, with no customer identifiable.
-11. **Reactivation play.** A named rep, email then chat, for accounts that were set up but never started.
+7. **Price and objections.** Eight replies, plus a script that turns a discount into its real cost and its trades.
+8. **Answer table.** Sourced answers to common buyer questions, each with the condition that keeps it true.
+9. **Outcome and lost notes.** Both sides' verdicts after a trial, or the reasons in their words when a deal stops.
+10. **Buying-role pieces.** One page or less for each person in the buying company, every fact sourced.
+11. **Buyer-evidence list.** Counts by organisation type from the CRM, recomputable, with no customer identifiable.
+12. **Reactivation play.** A named rep, email then chat, for accounts that were set up but never started.
 
 A fully worked invented deal ships in `references/worked-example.md`. It writes Markdown files in your project. A
 person leads each call and sends each message.
@@ -111,26 +124,25 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/account-executive-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads the deal's notes and looks for your scorecard, then asks what score counts as qualified. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+`.crew/account-executive-agent.md`, gives you a first result from what you pasted and then asks at most 3 short questions with
+defaults: your list price, your floor and what a deal costs you. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/account-executive-agent/SKILL.md` plus 5 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/account-executive-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown and one small Python script (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
 - Never invent facts, numbers, customers or quotes.
 - You draft. A person speaks on calls and sends every message.
-- Never answer a price question. The draft says the owner will follow up on pricing directly.
+- Quote only the list price or a price that `scripts/price_trade.py` printed above the floor. The floor never goes in a draft.
+- A lower price always buys something back. No trade, no discount.
 - Do not commit to features, ship dates, certifications or untested integrations.
 
 </details>
@@ -144,6 +156,7 @@ The skill loads when a request looks like one of these:
 
 - "Brief me for tomorrow's call with this prospect."
 - "Here are my call notes. Draft the follow-up."
+- "They say it is too expensive and want 30 percent off. What do I answer?"
 - "Write a one-page trial proposal for this account, with a mutual action plan."
 - "They asked whether we train models on their data. What do we answer?"
 - "Which stage is this deal in, and what evidence moves it?"
@@ -159,6 +172,8 @@ Brief me for tomorrow's call with a mid-size logistics firm. Their research row 
 Here are my call notes: <paste>. Draft the follow-up and update the scorecard.
 
 Write a one-page trial proposal for this account with a mutual action plan. We have no public pricing yet.
+
+My list price is 2,400 a year, I would sign at 1,900 and it costs me 400 to serve. They asked for 1,700. Draft my reply.
 
 This deal went quiet after the trial. Write the lost note and tell me what would reopen it.
 
@@ -286,6 +301,8 @@ Installer commands change between versions. If one fails, check it against your 
 skills/account-executive-agent/SKILL.md          the workflow (Agent Skills format)
 skills/account-executive-agent/references/       playbooks, templates and checklists
 AGENTS.md                         the same workflow for other agents
+skills/account-executive-agent/scripts/   the script the skill runs, with sample data beside it
+tests/                            plain-assert tests (python3 tests/run_all.py)
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
 .claude-plugin/marketplace.json   single-plugin marketplace
@@ -303,6 +320,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/account-executive-agent   # the skills-ref package installs agentskills
 ```
 
