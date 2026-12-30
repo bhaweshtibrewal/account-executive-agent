@@ -128,27 +128,27 @@
 <line x1="704.1" y1="236.9" x2="839.1" y2="223.7" stroke="#17803F" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="839.1" y1="223.7" x2="850.9" y2="156.3" stroke="#17803F" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="839.1" y1="223.7" x2="739.7" y2="233.6" stroke="#17803F" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="926.0" cy="85.8" r="20" fill="url(#halo)"/>
+<circle cx="926.0" cy="85.8" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="926.0" cy="85.8" r="4.2" fill="#17803F"/>
-<circle cx="926.0" cy="85.8" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="739.7" cy="233.6" r="20" fill="url(#halo)"/>
+<circle cx="926.0" cy="85.8" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="739.7" cy="233.6" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="739.7" cy="233.6" r="4.2" fill="#17803F"/>
-<circle cx="739.7" cy="233.6" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="1016.4" cy="124.7" r="20" fill="url(#halo)"/>
+<circle cx="739.7" cy="233.6" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="1016.4" cy="124.7" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="1016.4" cy="124.7" r="4.2" fill="#17803F"/>
-<circle cx="1016.4" cy="124.7" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="767.3" cy="69.9" r="20" fill="url(#halo)"/>
+<circle cx="1016.4" cy="124.7" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="767.3" cy="69.9" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="767.3" cy="69.9" r="4.2" fill="#17803F"/>
-<circle cx="767.3" cy="69.9" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="850.9" cy="156.3" r="20" fill="url(#halo)"/>
+<circle cx="767.3" cy="69.9" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="850.9" cy="156.3" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="850.9" cy="156.3" r="4.2" fill="#17803F"/>
-<circle cx="850.9" cy="156.3" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="704.1" cy="236.9" r="20" fill="url(#halo)"/>
+<circle cx="850.9" cy="156.3" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="704.1" cy="236.9" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="704.1" cy="236.9" r="4.2" fill="#17803F"/>
-<circle cx="704.1" cy="236.9" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
-<circle cx="839.1" cy="223.7" r="20" fill="url(#halo)"/>
+<circle cx="704.1" cy="236.9" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
+<circle cx="839.1" cy="223.7" r="20" fill="#17803F" fill-opacity=".14"/>
 <circle cx="839.1" cy="223.7" r="4.2" fill="#17803F"/>
-<circle cx="839.1" cy="223.7" r="9" fill="none" stroke="#17803F" stroke-opacity=".45"/>
+<circle cx="839.1" cy="223.7" r="9" fill="none" stroke="#17803F" stroke-opacity=".5"/>
 <circle cx="1096.3" cy="98.5" r="0.8" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="410.6" cy="292.1" r="0.7" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="436.6" cy="365.6" r="0.5" fill="#7A766E" fill-opacity=".5"/>
@@ -212,9 +212,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="269" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="395" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#17803F"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  SALES</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  SALES</text>
 <text x="53" y="188" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="57" font-weight="700" letter-spacing="-1.7" fill="#0E0E11">Account Executive Agent</text>
 <text x="56" y="234" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Call briefs, exact notes, same-day follow-ups and proposals</text>
 <rect x="56.5" y="303.5" width="584" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
