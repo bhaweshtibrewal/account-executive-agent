@@ -1,6 +1,6 @@
 {
   "description": "Account Executive Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes discovery call briefs with a qualification scorecard, takes call notes in the buyer's own words, drafts same-day follow-ups, writes one-page trial proposals with a mutual action plan. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/account-executive-agent/",
   "topics": [
     "sales",
     "account-executive",
