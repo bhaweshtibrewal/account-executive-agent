@@ -23,19 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-**A buyer asks for a discount. What does it cost you, and what do you ask for in return?** Give it four numbers:
-
-```text
-$ python3 scripts/price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 --trades scripts/trades.csv
-THE ASK   1,700 against a list price of 2,400: 29.2% off.
-THE COST  Profit falls from 2,000 to 1,300 a deal. You need 16 deals at this price to earn what 10 earn at list.
-ANSWER    Below your floor. Do not agree to it. The floor stays between you and this screen.
-```
-
-Run it inside `skills/account-executive-agent/`. Then it sorts your offers by what is left for you, with
-the worth of a case study or a second year counted in money and a smaller package beside them. In the sample a case study at
-2,280 leaves more than the list price with nothing. It warns about small yeses that break the floor together and drafts the reply. Eight common objections have a ready answer, from "too expensive" to "I have to ask my boss".
-
 <h3>It holds the proposal until it is time</h3>
 
 <img align="right" src="assets/row-1.svg" alt="It holds the proposal until it is time: quoted from the worked example" width="470">
@@ -72,6 +59,19 @@ It plans the touches, names the next step in each one and stops when someone rep
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+**A buyer asks for a discount. What does it cost you, and what do you ask for in return?** Give it four numbers:
+
+```text
+$ python3 scripts/price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 --trades scripts/trades.csv
+THE ASK   1,700 against a list price of 2,400: 29.2% off.
+THE COST  Profit falls from 2,000 to 1,300 a deal. You need 16 deals at this price to earn what 10 earn at list.
+ANSWER    Below your floor. Do not agree to it. The floor stays between you and this screen.
+```
+
+Run it inside `skills/account-executive-agent/`. Then it sorts your offers by what is left for you, with
+the worth of a case study or a second year counted in money and a smaller package beside them. In the sample a case study at
+2,280 leaves more than the list price with nothing. It warns about small yeses that break the floor together and drafts the reply. Eight common objections have a ready answer, from "too expensive" to "I have to ask my boss".
 
 The Account Executive agent prepares every step of a deal so a person can run it well.
 
