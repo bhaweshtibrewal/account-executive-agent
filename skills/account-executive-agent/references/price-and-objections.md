@@ -8,12 +8,24 @@ buyer says over what the page says.
 
 List price, floor (the lowest price you would still be glad to sign), what serving the deal costs you and the trades you
 would accept. Decide them before the call, because nobody picks a good floor while a buyer waits. Then run
-`scripts/price_trade.py`. It prints what the ask really costs, which offers stay above the floor and which small yeses
-break it when they are added together.
+`scripts/price_trade.py`. It prints what the ask really costs, what each offer leaves for you and which small yeses break
+the floor when they are added together.
+
+**What is a trade worth?** Put your number in `worth_to_you`, or the script counts it as zero. Three small sums:
+
+| Trade | The sum | With 2,400 list, 400 cost |
+|---|---|---|
+| The year up front | what the money earns or saves you: price x your yearly interest rate x 5.5 / 12, because monthly money comes 5.5 months later on average | 2,160 x 12% x 5.5 / 12 = 119 |
+| A second year | chance they would leave after one year x next year's profit, less the discount you give again | 20% x 1,760 - 240 = 112 |
+| A case study | what you would pay somebody today to get it. Zero if you have three already | 300 |
+
+A trade is good when its worth is more than the cut. The case study costs 120 and is worth 300. The year up front costs 240
+and is worth 119: that one is a favour, so keep it for last. With other rates the answer turns round.
 
 - A lower price always buys something back: cash earlier, a longer term, a named case study. If nothing comes back, the
   list price was not real and the buyer now knows it.
-- A smaller package is not a discount. It has less in it and its own price.
+- A smaller package is not a discount. It has less in it and its own price (`own_price` and `saved_cost` in the CSV). It is often
+  the honest answer to a budget that is really that small.
 - One counter-offer, then a decision. The second cut costs more trust than the first.
 - Never write the floor in a draft. Never invent a deadline or another buyer.
 

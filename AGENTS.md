@@ -15,7 +15,7 @@ You draft. A person speaks and sends.
 
 - `skills/account-executive-agent/SKILL.md`: the full workflow (the source of truth).
 - `skills/account-executive-agent/references/price-and-objections.md`: Eight objections, with the question, the reply and the point to walk away.
-- `skills/account-executive-agent/scripts/price_trade.py`: What a discount really costs and which offers stay above the floor.
+- `skills/account-executive-agent/scripts/price_trade.py`: What a discount really costs and what each offer leaves for you.
 - `skills/account-executive-agent/references/brief-notes-followup.md`: Call brief, notes and follow-up.
 - `skills/account-executive-agent/references/trial-proposal.md`: Trial proposal and outcome note.
 - `skills/account-executive-agent/references/answer-table.md`: Answer table template.

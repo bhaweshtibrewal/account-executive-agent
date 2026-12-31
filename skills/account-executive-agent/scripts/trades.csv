@@ -1,4 +1,5 @@
-trade,percent_off,you_get
-Pay the year up front,10,the whole year's cash this month
-Written case study with their name,5,"proof for the next buyer, named with consent"
-Two-year term,10,a second year without a new sale
+trade,percent_off,you_get,worth_to_you,own_price,saved_cost
+Pay the year up front,10,the whole year's cash this month,110,,
+Written case study with their name,5,"proof for the next buyer, named with consent",300,,
+Two-year term,10,a second year without a new sale,110,,
+Smaller package: no set-up day and no calls,,less work for you and a price that is theirs,,1700,250

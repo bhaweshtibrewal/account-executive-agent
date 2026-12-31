@@ -8,6 +8,10 @@ usage: price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 [--trades t
 --cost    what serving this one deal costs you in the same period (tools, hours, fees)
 --ask     the price the buyer asked for
 --trades  CSV with the columns trade, percent_off, you_get. Percentages add up and come off the list price
+          worth_to_you (may be empty): what that trade is worth to you in money. Offers are sorted by what is left for you
+          own_price and saved_cost: a smaller package instead of a percentage, its price and the work it saves you
+
+It does not know what a trade is worth: that number is yours, and an empty one counts as zero and is named.
 
 Exit 0: done. Exit 1: an input is missing or unreadable, nothing was worked out.
 """
@@ -49,18 +53,25 @@ def read_trades(path):
     missing = [c for c in ("trade", "percent_off", "you_get") if c not in head]
     if missing:
         raise BadInput(f"{path} has no column {missing[0]!r}. It needs trade, percent_off and you_get.")
-    out = []
+    out, packs = [], []
     for i, r in enumerate(rows, 2):
         name, get = (r["trade"] or "").strip(), (r["you_get"] or "").strip()
         if not name or not get:
             raise BadInput(f"{path} line {i}: a trade needs a name and what you get. A cut with nothing back is not a trade.")
+        opt = lambda c: number(r[c], f"{path} line {i}, {c}") if (r.get(c) or "").strip() else None
+        worth, own, saved = opt("worth_to_you"), opt("own_price"), opt("saved_cost")
+        if own is not None:
+            if (r["percent_off"] or "").strip():
+                raise BadInput(f"{path} line {i}: a smaller package has its own_price, so leave percent_off empty.")
+            packs.append((name, own, get, worth, saved or 0))
+            continue
         pct = number(r["percent_off"], f"{path} line {i}, percent_off")
         if not 0 < pct < 100:
             raise BadInput(f"{path} line {i}: percent_off must be above 0 and below 100.")
-        out.append((name, pct, get))
+        out.append((name, pct, get, worth))
     if len(out) > 8:
         raise BadInput(f"{path} has {len(out)} trades. Keep the 8 you would really accept.")
-    return out
+    return out, packs
 
 
 def deals_needed(list_price, price, cost, base=10):
@@ -80,7 +91,7 @@ def combos(list_price, floor, trades):
     return sorted(ok, key=lambda x: (-x[0], len(x[1]))), sorted(below, key=lambda x: (len(x[1]), -x[0]))
 
 
-def report(list_price, floor, cost, ask, trades):
+def report(list_price, floor, cost, ask, trades, packs=()):
     out = []
     if floor > list_price:
         raise BadInput("the floor is above the list price. One of the two is wrong.")
@@ -99,17 +110,31 @@ def report(list_price, floor, cost, ask, trades):
     if floor <= cost:
         out.append("WARNING   Your floor does not cover what the deal costs you.")
     out.append("ANSWER    " + ("Below your floor. Do not agree to it." if ask < floor else "Above your floor. Still ask for something back.") + " The floor stays between you and this screen.")
-    if not trades:
+    if not trades and not packs:
         out.append("TRADES    none given. Add --trades to see what you can offer in return.")
         return out
     ok, below = combos(list_price, floor, trades)
     out.append("")
-    out.append("YOU CAN OFFER (highest price first)")
-    for price, group in ok:
-        out.append(f"  {money(price):>12}  " + " + ".join(t[0] for t in group))
-        out.append(f"  {'':>12}  you get: " + "; ".join(t[2] for t in group))
-    if not ok:
+    offers = [(price - cost + sum(t[3] or 0 for t in group), price, " + ".join(t[0] for t in group), "; ".join(t[2] for t in group)) for price, group in ok]
+    thin = []
+    for name, price, get, worth, saved in packs:
+        if saved > cost:
+            raise BadInput(f"{name}: it saves {money(saved)}, more than the {money(cost)} the whole deal costs you. One of the two is wrong.")
+        left = price - (cost - saved) + (worth or 0)
+        (offers if left >= floor - cost and left > 0 else thin).append((left, price, name, get))
+    out.append("YOU CAN OFFER (what is left for you decides the order: price, less your cost, plus what the trade is worth)")
+    out.append(f"  {'price':>10}  {'left for you':>12}")
+    for left, price, name, get in sorted(offers, key=lambda o: (-o[0], -o[1])):
+        out.append(f"  {money(price):>10}  {money(left):>12}  {name}")
+        out.append(f"  {'':>10}  {'':>12}  you get: {get}")
+    if not offers:
         out.append("  nothing: every trade goes below your floor. Offer a smaller package with its own price.")
+    out.append(f"  To compare: list price {money(list_price - cost)}, your floor {money(floor - cost)}, their ask {money(ask - cost)}")
+    for left, price, name, _ in thin:
+        out.append(f"  NOT THIS  {name} at {money(price)} leaves {money(left)}, less than a full deal at your floor. Raise its price or take more out")
+    zero = [t[0] for t in trades if t[3] is None]
+    if zero:
+        out.append("  Counted as worth nothing, because worth_to_you is empty: " + "; ".join(zero))
     singles_ok = {g[0] for p, g in ok if len(g) == 1}
     trap = [(p, g) for p, g in below if len(g) > 1 and all(t in singles_ok for t in g)]
     if trap:
@@ -128,7 +153,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         values = [number(getattr(a, k), "--" + k) for k in ("list", "floor", "cost", "ask")]
-        print("\n".join(report(*values, read_trades(a.trades) if a.trades else [])))
+        print("\n".join(report(*values, *(read_trades(a.trades) if a.trades else ([], [])))))
     except BadInput as e:
         print(f"price_trade: {e}", file=sys.stderr)
         return 1

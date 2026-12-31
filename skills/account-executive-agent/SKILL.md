@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/account-executive-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Account Executive Agent
@@ -23,7 +23,7 @@ Paste one thing: call notes, the buyer's last message or a deal's row. Give the 
 |---|---|
 | Call notes | The S1 to S6 score with the quote behind each point, the one gap that blocks the deal and a follow-up under 150 words |
 | "Too expensive", "can you do it for X" or any other objection | What it often means, the question to ask back and a reply under 60 words from `references/price-and-objections.md` |
-| A discount ask with a list price, a floor and a cost | The output of `scripts/price_trade.py`, then the reply with one trade |
+| A discount ask with a list price, a floor and a cost | The output of `scripts/price_trade.py`: the offer that leaves the most for you, then the reply with one trade or a smaller package. Ask what a case study or a second year is worth; empty counts as zero |
 | A name and a call tomorrow | The one-page brief from `references/brief-notes-followup.md` |
 
 For a price reply you need four numbers: list price, floor, cost to serve and what they asked. Ask for the missing ones

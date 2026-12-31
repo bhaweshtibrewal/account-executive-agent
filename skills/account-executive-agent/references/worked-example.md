@@ -86,13 +86,28 @@ THE COST  Profit falls from 2,000 to 1,300 a deal. You need 16 deals at this pri
 ANSWER    Below your floor. Do not agree to it. The floor stays between you and this screen.
 ```
 
-It also shows that paying up front (10%) and a named case study (5%) together give 2,040, which is above the floor. All
-three trades together give 1,800, which is not. The founder would have said yes to each of them one at a time.
+Then the offers, best for her first:
 
-The reply (47 words, for approval):
+```text
+       price  left for you
+       2,280         2,180  Written case study with their name
+       2,040         2,050  Pay the year up front + Written case study with their name
+       2,040         2,050  Written case study with their name + Two-year term
+       2,160         1,870  Pay the year up front
+       2,160         1,870  Two-year term
+       1,920         1,740  Pay the year up front + Two-year term
+       1,700         1,550  Smaller package: no set-up day and no calls
+  To compare: list price 2,000, your floor 1,500, their ask 1,300
+```
 
-> Not at 1,700. I would rather say that now. I can do 2,040 if you pay the year up front and let us write up your
-> 7-fix result with your name on it. The product stays the same. Otherwise it is 2,400, paid monthly. Which suits you?
+Two surprises. The case study at 2,280 is worth more to her than the list price with nothing. And 1,700 is possible, only not
+for everything: without the set-up day it leaves 1,550, against 1,300 for a plain yes. All three trades together give 1,800,
+under the floor. She would have said yes to each of them one at a time.
+
+The reply (53 words, for approval):
+
+> Not at 1,700 for all of it. I would rather say that now. Two ways: 2,280 if we may write up your 7-fix result with your name
+> on it. Or 1,700 without the set-up day and the calls, so your team does those with the guide. Otherwise it is 2,400. Which suits you?
 
 She takes 2,040. Compared with 1,700 the founder keeps 340 more and has the case study.
 

@@ -30,6 +30,9 @@ def test_worked_example_numbers():
     for text in ("29.2% off", "from 2,000 to 1,300", "16 deals", "Below your floor", "2,040", "1,920", "1,800"):
         assert text in out, text
     assert out.index("1,800") > out.index("SMALL YESES")
+    offers = [l.split()[:2] for l in out.splitlines() if l[:3] == "   " and l.split() and l.split()[0][0].isdigit() and "left" not in l]
+    assert offers[:3] == [["2,280", "2,180"], ["2,040", "2,050"], ["2,040", "2,050"]], offers
+    assert "list price 2,000, your floor 1,500, their ask 1,300" in out and "1,700         1,550  Smaller package" in out
 
 
 def test_empty_file_is_an_error():
@@ -72,3 +75,25 @@ def test_a_cut_with_nothing_back_is_refused():
 def test_a_price_under_cost_never_looks_fine():
     rc, out, _ = run(ask="300")
     assert rc == 0 and "lose money on every one" in out
+
+
+W = "trade,percent_off,you_get,worth_to_you,own_price,saved_cost\n"
+
+
+def test_the_best_offer_is_a_sum_and_not_the_highest_price():
+    rc, out, _ = run(W + 'Small favour,2,a thank you,,,\nCase study,10,proof,"1,000",,\n')
+    assert rc == 0 and out.index("Case study") < out.index("Small favour")
+    assert "Counted as worth nothing, because worth_to_you is empty: Small favour" in out
+
+
+def test_a_small_package_that_leaves_too_little_is_named():
+    rc, out, _ = run(W + "Tiny,,less work,,900,100\n")
+    assert rc == 0 and "NOT THIS  Tiny at 900 leaves 600" in out and "nothing: every trade" in out
+    assert run(W + "Tiny,,less work,,900,500\n")[0] == 1  # saves more than the deal costs
+    assert run(W + "Tiny,10,less work,,900,100\n")[0] == 1  # a percentage and a price
+    assert run(W + "Tiny,,less work,soon,900,100\n")[0] == 1
+
+
+def test_a_file_without_the_new_columns_still_works():
+    rc, out, _ = run("trade,percent_off,you_get\nPay up front,10,cash now\nTerm,15,a year\n")
+    assert rc == 0 and out.index("Pay up front") < out.index("Term")

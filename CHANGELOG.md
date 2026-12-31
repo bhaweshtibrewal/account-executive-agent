@@ -2,6 +2,12 @@
 
 All notable changes to Account Executive are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `price_trade.py` sorts offers by what is left for you, not by the highest price. `trades.csv` takes `worth_to_you`: a case study, cash up front or a second year now counts in money. An empty one is named and counts as zero. Files without the new columns work as before.
+- New: a smaller package with its own price and the work it saves you stands beside the discounts, with a warning when it leaves too little.
+- `references/price-and-objections.md` has the three small sums for what a trade is worth.
+
 ## v0.5.0
 
 - New: the price talk. `references/price-and-objections.md` has eight objections, each with what it often means, the
