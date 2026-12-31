@@ -25,7 +25,8 @@ and is worth 119: that one is a favour, so keep it for last. With other rates th
 - A lower price always buys something back: cash earlier, a longer term, a named case study. If nothing comes back, the
   list price was not real and the buyer now knows it.
 - A smaller package is not a discount. It has less in it and its own price (`own_price` and `saved_cost` in the CSV). It is often
-  the honest answer to a budget that is really that small.
+  the honest answer to a budget that is really that small. Its price is below the full one: the script refuses one that is not.
+  The numbers in `trades.csv` were set for a deal of 2,400. Change them for yours.
 - One counter-offer, then a decision. The second cut costs more trust than the first.
 - Never write the floor in a draft. Never invent a deadline or another buyer.
 

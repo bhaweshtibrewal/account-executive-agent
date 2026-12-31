@@ -10,9 +10,9 @@ pt = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pt)
 
 
-def run(trades=None, **over):
+def run(trades=None, bundled=False, **over):
     v = {"list": "2400", "floor": "1900", "cost": "400", "ask": "1700", **over}
-    argv = [x for k in v for x in ("--" + k, v[k])]
+    argv = [x for k in v for x in ("--" + k, v[k])] + (["--trades", str(S / "trades.csv")] if bundled else [])
     out, err = io.StringIO(), io.StringIO()
     with tempfile.TemporaryDirectory() as tmp:
         if trades is not None:
@@ -97,3 +97,20 @@ def test_a_small_package_that_leaves_too_little_is_named():
 def test_a_file_without_the_new_columns_still_works():
     rc, out, _ = run("trade,percent_off,you_get\nPay up front,10,cash now\nTerm,15,a year\n")
     assert rc == 0 and out.index("Pay up front") < out.index("Term")
+
+
+# A blind reader of 2026-12-31: the bundled trades on a 1,500 deal offered a "smaller package" at 1,700 as the best offer.
+def test_a_smaller_package_never_costs_more_than_the_full_one():
+    for price in ("1500", "1700"):
+        rc, out, _ = run(bundled=True, list=price, floor="1200", cost="300", ask="1100")
+        offers = out.split("YOU CAN OFFER")[1].split("NOT THIS")[0]
+        assert rc == 0 and "Smaller package" not in offers and "1,700" not in offers, out
+        assert f"NOT THIS  Smaller package: no set-up day and no calls at 1,700 is not below the {int(price):,} of the full deal" in out, out
+    rc, out, _ = run(W + "Tiny,,less work,,2400,100\nTerm,10,a year,,,\n")
+    assert rc == 0 and "NOT THIS  Tiny at 2,400 is not below" in out and "2,160" in out, out
+
+
+def test_the_numbers_of_the_sample_are_named_on_another_deal():
+    assert "for a deal of 2,400" in run(bundled=True, list="1500", floor="1200", cost="300", ask="1100")[1]
+    assert "for a deal of" not in run(bundled=True)[1]
+    assert "for a deal of" not in run(W + "Term,10,a year,,,\n", list="1500", floor="1200", cost="300", ask="1100")[1]

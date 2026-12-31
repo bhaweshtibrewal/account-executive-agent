@@ -9,7 +9,9 @@ usage: price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 [--trades t
 --ask     the price the buyer asked for
 --trades  CSV with the columns trade, percent_off, you_get. Percentages add up and come off the list price
           worth_to_you (may be empty): what that trade is worth to you in money. Offers are sorted by what is left for you
-          own_price and saved_cost: a smaller package instead of a percentage, its price and the work it saves you
+          own_price and saved_cost: a smaller package instead of a percentage, its price and the work it saves you.
+          One that costs as much as --list or more is never offered. The trades.csv beside this script is a sample
+          for a deal of 2,400: put your own numbers in
 
 It does not know what a trade is worth: that number is yours, and an empty one counts as zero and is named.
 
@@ -19,9 +21,11 @@ import argparse
 import csv
 import itertools
 import math
+import pathlib
 import re
 import sys
 
+SAMPLE, SAMPLE_LIST = pathlib.Path(__file__).resolve().with_name("trades.csv"), 2400
 NUMBER = re.compile(r"^\d+(\.\d+)?$|^\d{1,3}(,\d{3})+(\.\d+)?$")
 
 
@@ -116,11 +120,14 @@ def report(list_price, floor, cost, ask, trades, packs=()):
     ok, below = combos(list_price, floor, trades)
     out.append("")
     offers = [(price - cost + sum(t[3] or 0 for t in group), price, " + ".join(t[0] for t in group), "; ".join(t[2] for t in group)) for price, group in ok]
-    thin = []
+    thin, dear = [], []
     for name, price, get, worth, saved in packs:
         if saved > cost:
             raise BadInput(f"{name}: it saves {money(saved)}, more than the {money(cost)} the whole deal costs you. One of the two is wrong.")
         left = price - (cost - saved) + (worth or 0)
+        if price >= list_price:
+            dear.append((price, name))
+            continue
         (offers if left >= floor - cost and left > 0 else thin).append((left, price, name, get))
     out.append("YOU CAN OFFER (what is left for you decides the order: price, less your cost, plus what the trade is worth)")
     out.append(f"  {'price':>10}  {'left for you':>12}")
@@ -132,6 +139,8 @@ def report(list_price, floor, cost, ask, trades, packs=()):
     out.append(f"  To compare: list price {money(list_price - cost)}, your floor {money(floor - cost)}, their ask {money(ask - cost)}")
     for left, price, name, _ in thin:
         out.append(f"  NOT THIS  {name} at {money(price)} leaves {money(left)}, less than a full deal at your floor. Raise its price or take more out")
+    for price, name in dear:
+        out.append(f"  NOT THIS  {name} at {money(price)} is not below the {money(list_price)} of the full deal. Give it a price for this deal")
     zero = [t[0] for t in trades if t[3] is None]
     if zero:
         out.append("  Counted as worth nothing, because worth_to_you is empty: " + "; ".join(zero))
@@ -154,6 +163,8 @@ def main(argv=None):
     try:
         values = [number(getattr(a, k), "--" + k) for k in ("list", "floor", "cost", "ask")]
         print("\n".join(report(*values, *(read_trades(a.trades) if a.trades else ([], [])))))
+        if a.trades and pathlib.Path(a.trades).resolve() == SAMPLE and values[0] != SAMPLE_LIST:
+            print(f"\nSAMPLE NUMBERS  worth_to_you, own_price and saved_cost in trades.csv were set for a deal of {money(SAMPLE_LIST)}. Unless you put your own in, the order above does not fit yours")
     except BadInput as e:
         print(f"price_trade: {e}", file=sys.stderr)
         return 1

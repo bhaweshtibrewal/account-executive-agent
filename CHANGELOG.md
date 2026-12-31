@@ -2,6 +2,11 @@
 
 All notable changes to Account Executive are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- Fixed: with the bundled `trades.csv` and a deal of 1,500, `price_trade.py` offered a "smaller package" at 1,700 as the best offer. A package that costs as much as the list price or more is named as NOT THIS and never offered.
+- New: a line says that the numbers in the bundled file were set for a deal of 2,400 when yours is another one.
+
 ## v0.6.0
 
 - New: `price_trade.py` sorts offers by what is left for you, not by the highest price. `trades.csv` takes `worth_to_you`: a case study, cash up front or a second year now counts in money. An empty one is named and counts as zero. Files without the new columns work as before.
