@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Account Executive Agent: Call briefs, exact notes, same-day follow-ups and proposals. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Account Executive Agent: See what a discount really costs you and what to ask for in return. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Account Executive Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>The account executive that writes your follow-up in the buyer's own words.</h3>
+<h3>See what a discount really costs you and what to ask for in return.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the buyer's words from a call, then the follow-up that uses them and asks for one next step." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of price_trade.py: the discount a buyer asks for, what it costs in profit and the counter-offers that leave the most for you." width="100%"></picture></p>
 
 </div>
 
@@ -23,19 +23,19 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>It holds the proposal until it is time</h3>
+<h3>A follow-up in the buyer's own words</h3>
 
-<img align="right" src="assets/row-1.svg" alt="It holds the proposal until it is time: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="A follow-up in the buyer's own words: quoted from the worked example" width="470">
 
-A good total is not enough. Until the person who decides is on board, it asks for that call instead.
+It takes the sentence the buyer said and builds the mail around it, with one next step.
 
 <br clear="all">
 
-<h3>Success in the buyer's words</h3>
+<h3>It holds the proposal until it is time</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Success in the buyer's words: quoted from the worked example" width="470">
+<img align="right" src="assets/row-2.svg" alt="It holds the proposal until it is time: quoted from the worked example" width="470">
 
-The trial proposal sets the pass mark the buyer gave you, so the final review has something to check.
+A good total is not enough. Until the person who decides is on board, it asks for that call instead.
 
 <br clear="all">
 
@@ -92,6 +92,20 @@ The Account Executive agent prepares every step of a deal so a person can run it
 
 A fully worked invented deal ships in `references/worked-example.md`. It writes Markdown files in your project. A
 person leads each call and sends each message.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/account-executive-agent
+cd account-executive-agent/skills/account-executive-agent
+python3 scripts/price_trade.py --list 2400 --floor 1900 --cost 400 --ask 1700 --trades scripts/trades.csv | head -10
+```
 
 </details>
 
