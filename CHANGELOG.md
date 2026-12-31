@@ -2,6 +2,12 @@
 
 All notable changes to Account Executive are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- The page has a new title: "Account Executive: walk into every deal knowing your next move". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.1
 
 - Fixed: with the bundled `trades.csv` and a deal of 1,500, `price_trade.py` offered a "smaller package" at 1,700 as the best offer. A package that costs as much as the list price or more is named as NOT THIS and never offered.
