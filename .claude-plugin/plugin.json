@@ -1,7 +1,7 @@
 {
   "name": "account-executive-agent",
   "description": "Use when a sales deal needs its next step: a brief for tomorrow's discovery call, a follow-up email from your call notes, a buyer who says it is too expensive or asks for a discount, a one-page trial or pilot proposal with a mutual action plan, an answer to a buyer's objection or security question, a deal stage check or a lost deal note. Also for one page per person in the buying committee, a list of similar customers with no names and winning back accounts that were set up but never started. Works out what a discount really costs you, scores each deal on what the buyer said, answers only from sourced facts and drafts for a person to send. Not for first cold emails (use sales-development-representative-agent) or technical demos (use sales-engineer-agent).",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
